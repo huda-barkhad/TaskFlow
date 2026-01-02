@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "date": "2026-01-02",
+    "group": {
+      "title": "Website launch",
+      "lead": "Samira"
+    },
+    "record": {
+      "title": "Scope the first milestone",
+      "priority": "Normal",
+      "owner": "Amina",
+      "due": "2026-01-02"
+    },
+    "status": "To do"
+  }
+]
