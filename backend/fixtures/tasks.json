@@ -12,5 +12,19 @@
       "due": "2026-01-02"
     },
     "status": "To do"
+  },
+  {
+    "date": "2026-01-06",
+    "group": {
+      "title": "Mobile release",
+      "lead": "Hani"
+    },
+    "record": {
+      "title": "Interview users",
+      "priority": "High",
+      "owner": "Hani",
+      "due": "2026-01-06"
+    },
+    "status": "In progress"
   }
 ]
