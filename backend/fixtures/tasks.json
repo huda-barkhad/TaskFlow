@@ -40,5 +40,19 @@
       "due": "2026-01-11"
     },
     "status": "Done"
+  },
+  {
+    "date": "2026-01-16",
+    "group": {
+      "title": "Website launch",
+      "lead": "Samira"
+    },
+    "record": {
+      "title": "Sketch the workflow",
+      "priority": "Normal",
+      "owner": "Samira",
+      "due": "2026-01-16"
+    },
+    "status": "To do"
   }
 ]
