@@ -54,5 +54,19 @@
       "due": "2026-01-16"
     },
     "status": "To do"
+  },
+  {
+    "date": "2026-02-02",
+    "group": {
+      "title": "Mobile release",
+      "lead": "Hani"
+    },
+    "record": {
+      "title": "Build a prototype",
+      "priority": "High",
+      "owner": "Amina",
+      "due": "2026-02-02"
+    },
+    "status": "In progress"
   }
 ]
