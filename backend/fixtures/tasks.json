@@ -68,5 +68,19 @@
       "due": "2026-02-02"
     },
     "status": "In progress"
+  },
+  {
+    "date": "2026-02-06",
+    "group": {
+      "title": "Community workshop",
+      "lead": "Omar"
+    },
+    "record": {
+      "title": "Test accessibility",
+      "priority": "Low",
+      "owner": "Hani",
+      "due": "2026-02-06"
+    },
+    "status": "Done"
   }
 ]
