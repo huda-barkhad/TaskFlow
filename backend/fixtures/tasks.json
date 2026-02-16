@@ -96,5 +96,19 @@
       "due": "2026-02-11"
     },
     "status": "To do"
+  },
+  {
+    "date": "2026-02-16",
+    "group": {
+      "title": "Mobile release",
+      "lead": "Hani"
+    },
+    "record": {
+      "title": "Check analytics",
+      "priority": "High",
+      "owner": "Samira",
+      "due": "2026-02-16"
+    },
+    "status": "In progress"
   }
 ]
