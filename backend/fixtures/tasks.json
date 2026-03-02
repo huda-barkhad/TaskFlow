@@ -110,5 +110,19 @@
       "due": "2026-02-16"
     },
     "status": "In progress"
+  },
+  {
+    "date": "2026-03-02",
+    "group": {
+      "title": "Community workshop",
+      "lead": "Omar"
+    },
+    "record": {
+      "title": "Plan rollout",
+      "priority": "Low",
+      "owner": "Amina",
+      "due": "2026-03-02"
+    },
+    "status": "Done"
   }
 ]
