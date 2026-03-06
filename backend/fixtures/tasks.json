@@ -124,5 +124,19 @@
       "due": "2026-03-02"
     },
     "status": "Done"
+  },
+  {
+    "date": "2026-03-06",
+    "group": {
+      "title": "Website launch",
+      "lead": "Samira"
+    },
+    "record": {
+      "title": "Publish notes",
+      "priority": "Normal",
+      "owner": "Hani",
+      "due": "2026-03-06"
+    },
+    "status": "To do"
   }
 ]
