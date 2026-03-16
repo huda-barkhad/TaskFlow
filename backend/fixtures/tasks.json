@@ -152,5 +152,19 @@
       "due": "2026-03-11"
     },
     "status": "In progress"
+  },
+  {
+    "date": "2026-03-16",
+    "group": {
+      "title": "Community workshop",
+      "lead": "Omar"
+    },
+    "record": {
+      "title": "Close the milestone",
+      "priority": "Low",
+      "owner": "Samira",
+      "due": "2026-03-16"
+    },
+    "status": "Done"
   }
 ]
