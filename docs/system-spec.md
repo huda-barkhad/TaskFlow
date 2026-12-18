@@ -1,10 +1,10 @@
 # TaskFlow · Project & task management
 
-Plan projects, assign tasks and move work across a team board.
+Plan projects, assign tasks and move work across a team workflow.
 
 ## Acceptance scenario
 
-Create a project, assign a high-priority task with a due date, then move it to Done. The board recalculates completion and overdue counts.
+Create a project, assign a high-priority task with a due date, then move it to Done. The service recalculates completion and overdue counts.
 
 ## Boundaries
 
