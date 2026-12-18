@@ -1,11 +1,11 @@
-# Support inbox
-Triage incoming issues, assign ownership and resolve customer requests.
+# TaskFlow · Project & task management
+
+Plan projects, assign tasks and move work across a team board.
 
 ## Acceptance scenario
-Open an urgent export issue, assign it to an agent and move it through In progress to Resolved. Reopen it if the problem returns.
 
-## Permissions
-An administrator provisions keys on the server. Viewers may list, filter and ask about their own workspace. Admins can also write records. The client cannot choose a tenant in an API request.
+Create a project, assign a high-priority task with a due date, then move it to Done. The board recalculates completion and overdue counts.
 
-## Scope
-Internal queue only. The assistant drafts replies for review. No outgoing email, customer portal or SLA automation.
+## Boundaries
+
+Owners are text labels. Invitations, email reminders and recurring tasks are outside the sample.

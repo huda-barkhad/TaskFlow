@@ -1,2 +1,4 @@
-import Workspace from '../features/tickets/Workspace'
-export default function Page(){return <Workspace/>}
+import Workspace from "../features/tasks/Workspace";
+export default function Page() {
+  return <Workspace />;
+}

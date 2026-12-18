@@ -1,9 +1,13 @@
-# SupportAI API
-Use Node.js 24 or later. Run commands here so SQLite and .env resolve consistently.
+# TaskFlow backend
 
-- `npm run provision -- demo admin` creates a workspace key.
-- `npm run provision -- demo viewer` creates a read-only key.
-- `npm start` starts the REST API on port 4000.
-- `npm test` uses an isolated in-memory database.
+Node.js 24+ and built-in SQLite. Run from this directory.
 
-See [API details](../docs/api.md) and [database notes](../docs/database.md).
+~~~sh
+npm run provision -- demo admin
+npm run seed -- demo
+npm start
+~~~
+
+Keep the first command’s key private. Provision another key with npm run provision -- demo viewer. Only administrators may modify workspace records.
+
+Run npm test for domain, API and isolation tests. See the [API contract](../docs/api.md) and [storage notes](../docs/database.md).

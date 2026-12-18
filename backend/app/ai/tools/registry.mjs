@@ -1,10 +1,28 @@
-import {check} from '../../core/security.mjs'
-import * as service from '../../modules/tickets/service.mjs'
-export const toolName='get_ticket_queue'
-export function execute(user,name,args){
- check(name===toolName && args && typeof args==='object' && !Array.isArray(args) && Object.keys(args).length===0,400,'Unsupported tool or arguments')
- return query=>{
- const {metrics,rows}=service.snapshot(user)
- return rows.slice(0,30).map(row=>({ref:String(row.id),...row,workspaceMetrics:metrics}))
- }
+import { check } from "../../core/security.mjs";
+import { snapshot } from "../../services/workspace.mjs";
+export const toolName = "read_project_tasks";
+export function execute(user, name, args) {
+  check(
+    name === toolName &&
+      args &&
+      typeof args === "object" &&
+      !Array.isArray(args) &&
+      !Object.keys(args).length,
+    400,
+    "Unsupported tool",
+  );
+  return (parentId) => {
+    const { rows, groups } = snapshot(user);
+    const group = groups.find((g) => g.id === parentId);
+    check(group, 404, "Unknown project");
+    return rows
+      .filter((r) => r.parentId === group.id)
+      .slice(-20)
+      .map((row) => ({
+        ...row,
+        ref: String(row.id),
+        project: group.title,
+        metrics: group.metrics,
+      }));
+  };
 }

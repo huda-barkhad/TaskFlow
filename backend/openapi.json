@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "SupportAI",
+    "title": "TaskFlow",
     "version": "1.0.0"
   },
   "security": [
@@ -18,47 +18,46 @@
     }
   },
   "paths": {
-    "/api/v1/tickets": {
+    "/api/v1/workspace": {
       "get": {
-        "summary": "Read workspace records and totals",
+        "summary": "List workspace data and metrics",
         "responses": {
           "200": {
             "description": "Success"
           },
+          "400": {
+            "description": "Invalid input"
+          },
           "401": {
-            "description": "Invalid workspace key"
+            "description": "Invalid key"
           },
           "403": {
-            "description": "Admin required"
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
-      },
+      }
+    },
+    "/api/v1/projects": {
       "post": {
-        "summary": "Open ticket",
+        "summary": "Create project",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "title",
-                  "priority",
-                  "owner",
-                  "text"
-                ],
+                "required": ["title", "lead"],
                 "properties": {
                   "title": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Launch checklist"
                   },
-                  "priority": {
-                    "type": "string"
-                  },
-                  "owner": {
-                    "type": "string"
-                  },
-                  "text": {
-                    "type": "string"
+                  "lead": {
+                    "type": "string",
+                    "example": "Samira"
                   }
                 }
               }
@@ -69,36 +68,93 @@
           "200": {
             "description": "Success"
           },
+          "400": {
+            "description": "Invalid input"
+          },
           "401": {
-            "description": "Invalid workspace key"
+            "description": "Invalid key"
           },
           "403": {
-            "description": "Admin required"
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/api/v1/tasks": {
+      "post": {
+        "summary": "Add task",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["title", "owner", "priority", "due", "parentId"],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "example": "Review landing page"
+                  },
+                  "owner": {
+                    "type": "string",
+                    "example": "Ali"
+                  },
+                  "priority": {
+                    "type": "string",
+                    "example": "Normal"
+                  },
+                  "due": {
+                    "type": "string",
+                    "example": "2026-01-21"
+                  },
+                  "parentId": {
+                    "type": "integer",
+                    "example": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid key"
+          },
+          "403": {
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       },
       "patch": {
-        "summary": "Update ticket",
+        "summary": "Update task status",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "id",
-                  "status",
-                  "owner"
-                ],
+                "required": ["id", "status"],
                 "properties": {
                   "id": {
-                    "type": "integer"
+                    "type": "integer",
+                    "example": 1
                   },
                   "status": {
-                    "type": "string"
-                  },
-                  "owner": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Done",
+                    "enum": ["To do", "In progress", "Done"]
                   }
                 }
               }
@@ -109,30 +165,39 @@
           "200": {
             "description": "Success"
           },
+          "400": {
+            "description": "Invalid input"
+          },
           "401": {
-            "description": "Invalid workspace key"
+            "description": "Invalid key"
           },
           "403": {
-            "description": "Admin required"
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       }
     },
     "/api/v1/ask": {
       "post": {
-        "summary": "Ask with scoped sources",
+        "summary": "Ask about a single project",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "question"
-                ],
+                "required": ["parentId", "question"],
                 "properties": {
+                  "parentId": {
+                    "type": "integer",
+                    "example": 1
+                  },
                   "question": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Which tasks need attention?"
                   }
                 }
               }
@@ -143,11 +208,17 @@
           "200": {
             "description": "Success"
           },
+          "400": {
+            "description": "Invalid input"
+          },
           "401": {
-            "description": "Invalid workspace key"
+            "description": "Invalid key"
           },
           "403": {
-            "description": "Admin required"
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       }

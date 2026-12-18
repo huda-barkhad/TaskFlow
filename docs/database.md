@@ -1,4 +1,11 @@
 # Storage
-The server applies [001.sql](../backend/migrations/001.sql) on startup. Members store only key digests. Each tickets row has a workspace, ordered ID, UTC timestamp and validated JSON payload. Tickets preserve their ID when status or owner changes.
 
-History includes questions and answers. Plan retention before storing sensitive data. To revoke a member, remove the matching digest from members. The development configuration uses a single local SQLite file.
+[SQLite schema](../backend/migrations/001.sql) initializes a new taskflow.sqlite file. Use a fresh DB_FILE for the sample. No legacy data is migrated automatically.
+
+- members maps a SHA-256 key digest to tenant and role.
+- projects stores validated project metadata.
+- tasks references the tenant and project together. The compound index supports tenant lookups.
+- seed_log prevents duplicate demo imports.
+- history records assistant exchanges by tenant and member.
+
+Back up the database before changing the schema.

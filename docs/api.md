@@ -1,23 +1,44 @@
-# REST v1
-[OpenAPI contract](../backend/openapi.json) · Also available at /openapi.json
+# TaskFlow REST API
 
-Send Authorization with Bearer and a provisioned workspace key. Writes use JSON.
+[OpenAPI schema](../backend/openapi.json) · [Local schema](http://localhost:4000/openapi.json)
 
-| Method | Endpoint | Purpose |
+Send a bearer workspace key in the Authorization header and JSON for writes. GET /health is public.
+
+| Method | Path | Action |
 |---|---|---|
-| GET | /api/v1/tickets | Read workspace records and totals |
-| POST | /api/v1/tickets | Open ticket |
-| POST | /api/v1/ask | Ask with scoped sources |
-| PATCH | /api/v1/tickets | Update ticket |
+| GET | /api/v1/workspace | List records and metrics |
+| POST | /api/v1/projects | Create project |
+| POST | /api/v1/tasks | Create task |
+| PATCH | /api/v1/tasks | Set status |
+| POST | /api/v1/ask | Ask about one project |
 
-## Create example
-```json
+## Create a project
+
+POST /api/v1/projects
+
+~~~json
 {
-  "title": "Cannot export report",
-  "priority": "Normal",
-  "owner": "Unassigned",
-  "text": "Export stops on the last page."
+  "title": "Launch checklist",
+  "lead": "Samira"
 }
-```
+~~~
 
-Invalid data returns 400, missing keys 401, restricted operations 403 and missing records 404. An unconfigured model returns 503. Health checks use GET /health.
+## Create a task
+
+Use the returned createdId as parentId in POST /api/v1/tasks.
+
+~~~json
+{
+  "title": "Review landing page",
+  "owner": "Ali",
+  "priority": "Normal",
+  "due": "2026-01-21",
+  "parentId": 1
+}
+~~~
+
+## Status values
+
+To do · In progress · Done
+
+PATCH /api/v1/tasks accepts id and status. Missing credentials return 401, restricted actions 403 and unknown or foreign records 404.

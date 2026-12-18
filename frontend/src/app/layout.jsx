@@ -1,3 +1,12 @@
-import './globals.css'
-export const metadata={title:'SupportAI • Support inbox',description:'Triage incoming issues, assign ownership and resolve customer requests.'}
-export default function Layout({children}){return <html lang="en"><body>{children}</body></html>}
+import "./globals.css";
+export const metadata = {
+  title: "TaskFlow | Project & task management",
+  description: "Plan projects, assign tasks and move work across a team board.",
+};
+export default function Layout({ children }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
