@@ -6,6 +6,14 @@ Plan projects, assign tasks and move work across a team board.
 
 ![Backend](https://github.com/huda-barkhad/TaskFlow/actions/workflows/backend-ci.yml/badge.svg) ![Frontend](https://github.com/huda-barkhad/TaskFlow/actions/workflows/frontend-ci.yml/badge.svg)
 
+## Explore TaskFlow
+
+[Frontend](frontend/src/features/tasks/) · [Backend](backend/app/) · [Controllers](backend/app/controllers/) · [Routes](backend/app/routes/) · [Models](backend/app/models/) · [Services](backend/app/services/) · [API reference](docs/api.md)
+
+**Follow a request**
+
+[routes/tasks.mjs](backend/app/routes/tasks.mjs) → [controllers/tasks.mjs](backend/app/controllers/tasks.mjs) → [services/tasks.mjs](backend/app/services/tasks.mjs) → [repositories/tasks.mjs](backend/app/repositories/tasks.mjs)
+
 ## What you can do
 
 - Switch between projects and see who leads each one.
